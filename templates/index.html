@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligent Math Tutor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">∫</span>
+    <div><h1>Intelligent Math Tutor</h1><p>Step-by-step calculus with verified answers · المدرّس الذكي للرياضيات</p></div>
+  </div>
+  <button id="reset" class="ghost" title="Start a new session">New session</button>
+</header>
+<main>
+  <section id="chat">
+    <div id="log" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button>derivative of x^2 sin(x)</button>
+      <button>limit of (x^2-1)/(x-1) as x -> 1</button>
+      <button>integral of x^2 from 0 to 3</button>
+      <button>solve x^2 - 5x + 6 = 0</button>
+      <button>practice</button>
+      <button>مشتقة ln(x^2+1)</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <input id="msg" placeholder="Ask a calculus question, or type 'practice'…" maxlength="300" aria-label="Message">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Your mastery</h2>
+    <p class="muted">Estimated with Bayesian Knowledge Tracing. Solve exercises to update it.</p>
+    <div id="mastery"></div>
+    <h2>Tips</h2>
+    <ul class="muted tips">
+      <li>Use <code>^</code> for powers and <code>sqrt()</code>, <code>ln()</code>, <code>e^x</code>.</li>
+      <li>During an exercise type <b>hint</b> or <b>solution</b>.</li>
+      <li>Every answer is cross-checked by an independent CAS computation.</li>
+    </ul>
+  </aside>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
