@@ -1,11 +1,23 @@
-# Intelligent Math Tutor
+# Intelligent Math Tutor — Version 2026
 
-A web-based conversational tutor for introductory calculus. It explains derivatives, limits,
+**Developed by:** Asst. Prof. Dr. Ahmed Shawki Jaber and Asst. Prof. Yasmin Makki Mohialden
+(Mustansiriyah University, College of Science)
+
+**القائمون عليه:** أ.م.د. أحمد شوقي جابر و أ.م. ياسمين مكي محي الدين — الجامعة المستنصرية، كلية العلوم
+
+A bilingual (English / Arabic) web-based conversational tutor for introductory calculus. It explains derivatives, limits,
 integrals and equations step by step, cross-checks every final answer against an independent
 computer-algebra computation, draws interactive graphs, and adapts practice exercises to the
 learner with Bayesian Knowledge Tracing (BKT).
 
-Built with **Python · Flask · SymPy · Plotly**. Accepts English and Arabic requests.
+Built with **Python · Flask · SymPy · Plotly · Matplotlib**.
+
+* **Interface language:** English or Arabic, chosen with the switch in the header (the browser
+  language is used by default). Arabic switches the whole page to right-to-left, and all tutor
+  messages, step explanations, skill names and graph titles follow the chosen language.
+* **Animated explanations:** every solution is returned with an animated GIF that shows one step
+  per frame and ends with the verified answer; the learner can download it. The text steps remain
+  available under "Show the steps as text".
 
 | Feature | Module |
 |---|---|
@@ -15,6 +27,8 @@ Built with **Python · Flask · SymPy · Plotly**. Accepts English and Arabic re
 | Learner model (BKT over a prerequisite graph) and difficulty-targeting item selection | `tutor/learner.py` |
 | Parametric exercise generator | `tutor/problems.py` |
 | Interactive graphs | `tutor/plots.py` |
+| Animated step-by-step GIF (one frame per step, Arabic or English) | `tutor/gif.py` |
+| English/Arabic texts | `tutor/i18n.py` |
 | Dialogue manager | `tutor/engine.py` |
 | Web service | `app.py`, `templates/`, `static/` |
 

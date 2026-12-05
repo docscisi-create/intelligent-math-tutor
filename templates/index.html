@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intelligent Math Tutor</title>
+<title>Intelligent Math Tutor 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
@@ -12,38 +14,43 @@
 <body>
 <header>
   <div class="brand"><span class="logo">∫</span>
-    <div><h1>Intelligent Math Tutor</h1><p>Step-by-step calculus with verified answers · المدرّس الذكي للرياضيات</p></div>
+    <div><h1 data-i18n="title">Intelligent Math Tutor</h1><p data-i18n="subtitle">Step-by-step calculus with verified answers</p></div>
   </div>
-  <button id="reset" class="ghost" title="Start a new session">New session</button>
+  <div class="actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">English</button>
+      <button data-lang="ar">العربية</button>
+    </div>
+    <button id="reset" class="ghost" data-i18n="reset">New session</button>
+  </div>
 </header>
 <main>
   <section id="chat">
     <div id="log" aria-live="polite"></div>
-    <div class="chips" id="chips">
-      <button>derivative of x^2 sin(x)</button>
-      <button>limit of (x^2-1)/(x-1) as x -> 1</button>
-      <button>integral of x^2 from 0 to 3</button>
-      <button>solve x^2 - 5x + 6 = 0</button>
-      <button>practice</button>
-      <button>مشتقة ln(x^2+1)</button>
-    </div>
+    <div class="chips" id="chips"></div>
     <form id="form" autocomplete="off">
-      <input id="msg" placeholder="Ask a calculus question, or type 'practice'…" maxlength="300" aria-label="Message">
-      <button type="submit">Send</button>
+      <input id="msg" maxlength="300" aria-label="Message">
+      <button type="submit" data-i18n="send">Send</button>
     </form>
   </section>
   <aside>
-    <h2>Your mastery</h2>
-    <p class="muted">Estimated with Bayesian Knowledge Tracing. Solve exercises to update it.</p>
+    <h2 data-i18n="mastery">Your mastery</h2>
+    <p class="muted" data-i18n="masteryNote">Estimated with Bayesian Knowledge Tracing. Solve exercises to update it.</p>
     <div id="mastery"></div>
-    <h2>Tips</h2>
+    <h2 data-i18n="tips">Tips</h2>
     <ul class="muted tips">
-      <li>Use <code>^</code> for powers and <code>sqrt()</code>, <code>ln()</code>, <code>e^x</code>.</li>
-      <li>During an exercise type <b>hint</b> or <b>solution</b>.</li>
-      <li>Every answer is cross-checked by an independent CAS computation.</li>
+      <li data-i18n="tip1">Use ^ for powers and sqrt(), ln(), e^x.</li>
+      <li data-i18n="tip2">During an exercise type hint or solution.</li>
+      <li data-i18n="tip3">Every answer is cross-checked by an independent CAS computation.</li>
+      <li data-i18n="tip4">Each solution includes an animated GIF you can download.</li>
     </ul>
   </aside>
 </main>
+<footer>
+  <div class="version" data-i18n="version">Version 2026</div>
+  <div data-i18n="credits">Developed by Asst. Prof. Dr. Ahmed Shawki Jaber and Asst. Prof. Yasmin Makki Mohialden</div>
+  <div class="muted" data-i18n="uni">Mustansiriyah University · College of Science</div>
+</footer>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

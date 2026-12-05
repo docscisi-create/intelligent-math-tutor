@@ -1,4 +1,8 @@
-"""Intelligent Math Tutor — Flask entry point (deployable on Railway with gunicorn)."""
+"""Intelligent Math Tutor 2026 — Flask entry point (deployable on Railway with gunicorn).
+
+Developed by Asst. Prof. Dr. Ahmed Shawki Jaber and Asst. Prof. Yasmin Makki Mohialden,
+Mustansiriyah University.
+"""
 from __future__ import annotations
 
 import os
@@ -7,7 +11,7 @@ import time
 
 from flask import Flask, jsonify, render_template, request, session
 
-from tutor import engine
+from tutor import engine, i18n
 
 app = Flask(__name__)
 app.config.update(
@@ -19,10 +23,10 @@ app.config.update(
 )
 
 
-def _state() -> dict:
+def _state(lang: str = "en") -> dict:
     st = session.get("tutor")
     if not isinstance(st, dict) or "mastery" not in st:
-        st = engine.new_session()
+        st = engine.new_session(lang)
     return st
 
 
@@ -35,9 +39,10 @@ def index():
 def chat():
     payload = request.get_json(silent=True) or {}
     message = str(payload.get("message", ""))[:300]
-    state = _state()
+    lang = i18n.norm_lang(payload.get("lang"))
+    state = _state(lang)
     t0 = time.perf_counter()
-    reply = engine.respond(message, state)
+    reply = engine.respond(message, state, lang=lang)
     reply["elapsed_ms"] = round((time.perf_counter() - t0) * 1000, 1)
     session["tutor"] = state
     session.modified = True

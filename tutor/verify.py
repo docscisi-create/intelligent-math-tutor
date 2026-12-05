@@ -60,21 +60,23 @@ def antiderivative_ok(answer, integrand, var=sp.Symbol("x"), seed=None) -> tuple
     return equivalent(sp.diff(answer, var), integrand, var, seed)
 
 
-def diagnose(answer, reference, var=sp.Symbol("x"), kind: str = "derivative") -> str | None:
+def diagnose(answer, reference, var=sp.Symbol("x"), kind: str = "derivative", lang: str = "en") -> str | None:
     """Classify common wrong answers so that feedback can be specific (Shute, 2008)."""
+    from .i18n import m
+
     if answer == 0 or reference == 0:
         return None
     if kind == "limit":
-        return "Check whether direct substitution is allowed, then substitute carefully."
+        return m("diag_limit", lang)
     try:
         if sp.simplify(answer + reference) == 0:
-            return "Your answer has the opposite sign. Check the sign of each term."
+            return m("diag_sign", lang)
         ratio = sp.simplify(answer / reference)
         if ratio.is_number and ratio != 1:
-            return f"Your answer is off by a constant factor ({sp.nsimplify(ratio)}). Check coefficients and the chain rule."
+            return m("diag_factor", lang, r=sp.nsimplify(ratio))
         diff = sp.simplify(answer - reference)
         if diff.is_number:
-            return "Your answer differs by a constant. Check constant terms."
+            return m("diag_const", lang)
     except Exception:  # noqa: BLE001
         return None
     return None

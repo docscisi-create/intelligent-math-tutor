@@ -75,3 +75,32 @@ def test_http_endpoints():
     r = client.post("/api/chat", json={"message": "derivative of x^3"})
     assert r.status_code == 200 and r.json["solution"]["verified"]
     assert client.get("/").status_code == 200
+
+
+def test_arabic_interface_translates_steps_and_messages():
+    st = engine.new_session("ar")
+    r = engine.respond("غاية (x^2-1)/(x-1) عندما x -> 1", st, lang="ar")
+    assert r["text"].startswith("لنحسب")
+    assert any("نحلّل" in s["text"] for s in r["solution"]["steps"])
+    assert r["solution"]["answer"] == "2"
+
+
+def test_solution_comes_with_animated_gif():
+    import base64
+    import io
+
+    from PIL import Image
+
+    st = engine.new_session()
+    r = engine.respond("derivative of x^2 sin(x)", st, lang="en")
+    data = base64.b64decode(r["solution"]["gif"].split(",", 1)[1])
+    im = Image.open(io.BytesIO(data))
+    assert im.format == "GIF" and im.n_frames == len(r["solution"]["steps"]) + 1
+
+
+def test_http_language_switch():
+    client = app.test_client()
+    r = client.post("/api/chat", json={"message": "مشتقة x^3", "lang": "ar"})
+    assert r.json["text"].startswith("إليك المشتقة")
+    r = client.post("/api/chat", json={"message": "derivative of x^3", "lang": "en"})
+    assert r.json["text"].startswith("Here is the derivative")
